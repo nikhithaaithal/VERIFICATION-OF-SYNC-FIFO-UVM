@@ -278,3 +278,25 @@ class rd_cs_0 extends fifo_test;
   endtask
   
 endclass
+
+
+class rd_control extends fifo_test;
+  `uvm_component_utils(rd_control)
+  rd_control_vseq vseq;
+
+  function new(string name="rd_control",uvm_component parent);
+    super.new(name,parent);
+  endfunction
+
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+  endfunction
+
+  task run_phase(uvm_phase phase);
+    phase.raise_objection(this);
+    vseq=rd_control_vseq::type_id::create("vseq");
+    vseq.start(env.vseqr);
+    #50;
+    phase.drop_objection(this);
+  endtask
+endclass

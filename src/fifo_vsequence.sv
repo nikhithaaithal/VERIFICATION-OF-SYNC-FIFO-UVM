@@ -181,3 +181,28 @@ class write_full_read_empty_vseq extends uvm_sequence;
     rd.start(p_sequencer.seqr_rd);
   endtask
 endclass
+
+
+
+class rd_control_vseq extends uvm_sequence;
+  `uvm_object_utils(rd_control_vseq)
+  `uvm_declare_p_sequencer(fifo_vsequencer)
+
+  function new(string name="rd_control_vseq");
+    super.new(name);
+  endfunction
+
+  task body();
+    fifo_sequence wr;
+    rd_cs_0_seq cs0;
+    rd_en_0_seq en0;
+
+    wr=fifo_sequence::type_id::create("wr");
+    cs0=rd_cs_0_seq::type_id::create("cs0");
+    en0=rd_en_0_seq::type_id::create("en0");
+
+    wr.start(p_sequencer.seqr_wr);
+    cs0.start(p_sequencer.seqr_rd);
+    en0.start(p_sequencer.seqr_rd);
+  endtask
+endclass
